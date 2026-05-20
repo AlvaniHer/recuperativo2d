@@ -32,14 +32,14 @@ public class GameManager : MonoBehaviour
 
     public void ActualizarTexto()
     {
-        GameObject obj = GameObject.Find("textoConteo");
+        GameObject obj = GameObject.Find("textoconteo");
 
         if (obj != null)
         {
             textoPuntos = obj.GetComponent<TextMeshProUGUI>();
             if (textoPuntos != null)
             {
-                textoPuntos.text = "Coins: " + puntos.ToString();
+                textoPuntos.text = "Monedas: " + puntos.ToString();
             }
         }
         else

@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class jugador : MonoBehaviour
 {
-    private float velocidad = 2f; 
+    private float velocidad = 4f; 
     private Rigidbody2D rb;
     private Vector2 mov;
     private float movementX;
@@ -84,6 +84,10 @@ public class jugador : MonoBehaviour
         if (vidasActuales <= 0)
         {
             SceneManager.LoadScene("derrota");
+            GameManager.instance.puntos = 0;
+            GameManager.instance.vidas=2;
+            vidasActuales = GameManager.instance.vidas;
+            GameManager.instance.ActualizarVidasUI(vidasActuales);
         }
         else
         {
@@ -96,7 +100,7 @@ public class jugador : MonoBehaviour
     }
     void Victoria()
     {
-        SceneManager.LoadScene("victoria"); 
+        SceneManager.LoadScene("victoria");
     }
 
 

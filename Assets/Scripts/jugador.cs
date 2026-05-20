@@ -10,7 +10,7 @@ public class jugador : MonoBehaviour
     private Vector2 mov;
     private float movementX;
     private float movementY;
-    public float fuerzaSalto = 15f; 
+    public float fuerzaSalto = 6f; 
     public LayerMask sueloLayer;
     public Transform comprobadorSuelo; 
     public float radioComprobador = 0.1f;

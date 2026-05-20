@@ -5,12 +5,12 @@ using UnityEngine.SceneManagement;
 
 public class jugador : MonoBehaviour
 {
-    private float velocidad = 4f; 
+    private float velocidad = 5f; 
     private Rigidbody2D rb;
     private Vector2 mov;
     private float movementX;
     private float movementY;
-    public float fuerzaSalto = 4f; 
+    public float fuerzaSalto = 15f; 
     public LayerMask sueloLayer;
     public Transform comprobadorSuelo; 
     public float radioComprobador = 0.1f;
@@ -25,11 +25,6 @@ public class jugador : MonoBehaviour
 
         if (GameManager.instance != null)
         {
-            //se reinician las frutas del Manager a 0 al cargar la escena
-            //GameManager.instance.puntos = 0;
-
-            //se actualizan los textos
-           // GameManager.instance.ActualizarTexto(); // Mostrará "frutas: 0"
             GameManager.instance.ActualizarVidasUI(GameManager.instance.vidas); 
         }
         rb = GetComponent<Rigidbody2D>();
@@ -54,6 +49,7 @@ public class jugador : MonoBehaviour
     {
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, fuerzaSalto);
     }
+  
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.tag == "coins")
@@ -83,11 +79,11 @@ public class jugador : MonoBehaviour
         GameManager.instance.ActualizarVidasUI(vidasActuales);
         if (vidasActuales <= 0)
         {
+
             SceneManager.LoadScene("derrota");
             GameManager.instance.puntos = 0;
-            GameManager.instance.vidas=2;
-            vidasActuales = GameManager.instance.vidas;
-            GameManager.instance.ActualizarVidasUI(vidasActuales);
+            GameManager.instance.vidas = 2;
+           
         }
         else
         {
